@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CML Pulse | Live Headlines</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-orb orb-1"></div>
+    <div class="background-orb orb-2"></div>
+
+    <main class="shell">
+      <section class="hero card">
+        <p class="eyebrow" data-i18n="eyebrow">Blood Cancer Focus</p>
+        <h1 data-i18n="title">CML Pulse</h1>
+        <p class="subtitle" data-i18n="subtitle">
+          A continuously updated feed of headlines about Chronic Myeloid Leukemia.
+        </p>
+
+        <div class="controls">
+          <label for="languageSelect" data-i18n="languageLabel">Read in</label>
+          <select id="languageSelect" aria-label="Language selector"></select>
+          <button id="refreshButton" type="button" data-i18n="refreshButton">Refresh Headlines</button>
+        </div>
+        <p id="statusText" class="status" aria-live="polite"></p>
+      </section>
+
+      <section class="feed card">
+        <div class="feed-head">
+          <h2 data-i18n="feedTitle">Latest CML Headlines</h2>
+          <p id="updatedAt" class="updated-time"></p>
+        </div>
+
+        <div id="newsList" class="news-list"></div>
+      </section>
+    </main>
+
+    <template id="newsCardTemplate">
+      <article class="news-card">
+        <h3 class="headline"></h3>
+        <p class="summary"></p>
+        <div class="meta">
+          <span class="source"></span>
+          <span class="time"></span>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="translate-article-btn" data-i18n="translateArticle">
+            Translate Article
+          </button>
+          <a class="read-more" target="_blank" rel="noopener noreferrer" data-i18n-readmore="readMore"></a>
+        </div>
+      </article>
+    </template>
+
+    <section id="articleModal" class="article-modal" aria-hidden="true">
+      <div class="article-modal-backdrop" data-close-modal="true"></div>
+      <article class="article-modal-panel" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
+        <div class="article-modal-head">
+          <h3 id="articleModalTitle"></h3>
+          <button id="closeArticleModal" type="button" class="close-modal-btn" aria-label="Close article window">
+            ×
+          </button>
+        </div>
+        <p id="articleModalMeta" class="article-modal-meta"></p>
+        <p id="articleModalStatus" class="article-modal-status"></p>
+        <div id="articleModalContent" class="article-modal-content"></div>
+      </article>
+    </section>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
